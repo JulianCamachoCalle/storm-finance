@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Backgrounds - Deep dark with blue undertones */
+  --color-bg-primary: #06080f;
+  --color-bg-secondary: #0c1021;
+  --color-bg-card: #111631;
+  --color-bg-card-hover: #161d3e;
+  --color-bg-input: #0f1328;
+  --color-bg-glass: rgba(15, 19, 40, 0.7);
+
+  /* Borders */
+  --color-border-default: #1a2248;
+  --color-border-focus: #7c3aed;
+  --color-border-glow: rgba(124, 58, 237, 0.25);
+
+  /* Text */
+  --color-text-primary: #eef0ff;
+  --color-text-secondary: #8b92b8;
+  --color-text-muted: #4b5280;
+
+  /* Accents - Purple primary */
+  --color-accent: #7c3aed;
+  --color-accent-hover: #8b5cf6;
+  --color-accent-glow: rgba(124, 58, 237, 0.15);
+
+  /* Finance colors */
+  --color-finance-green: #10b981;
+  --color-finance-red: #ef4444;
+  --color-finance-yellow: #f59e0b;
+  --color-finance-blue: #3b82f6;
+  --color-finance-purple: #a855f7;
+  --color-finance-cyan: #06b6d4;
+
+  /* Gradients */
+  --color-grad-start: #7c3aed;
+  --color-grad-end: #3b82f6;
+
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+#root {
+  height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-default); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.08); }
+  50% { box-shadow: 0 0 30px rgba(124, 58, 237, 0.18); }
+}
+
+/* Utility classes */
+.glass-card {
+  background: linear-gradient(135deg, rgba(17, 22, 49, 0.9) 0%, rgba(12, 16, 33, 0.95) 100%);
+  border: 1px solid var(--color-border-default);
+  backdrop-filter: blur(12px);
+}
+
+.glow-border {
+  box-shadow: 0 0 0 1px var(--color-border-default), 0 0 20px rgba(124, 58, 237, 0.06);
+}
+
+.glow-border:hover {
+  box-shadow: 0 0 0 1px var(--color-border-focus), 0 0 24px rgba(124, 58, 237, 0.12);
+}
+
+.stat-card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.stat-card-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.4), transparent);
+}
+
+/* Date inputs styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+}
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%234b5280' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
